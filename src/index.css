@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f4f5fb;
+  --bg-alt: #eaecf7;
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --surface-solid: #ffffff;
+  --text-primary: #101432;
+  --text-muted: #4f5570;
+  --border-hairline: rgba(16, 20, 50, 0.11);
+  --nav-bg: rgba(14, 17, 42, 0.88);
+  --accent-primary: #ff0a5c;
+  --accent-secondary: #7c3aed;
+  --accent-warm: #f59e0b;
+}
+
+.dark {
+  --bg-canvas: #070918;
+  --bg-alt: #0b0e24;
+  --surface-glass: rgba(16, 20, 44, 0.56);
+  --surface-solid: #111632;
+  --text-primary: #f1f3fc;
+  --text-muted: #9da4c4;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --nav-bg: rgba(9, 11, 29, 0.82);
+}
+
+@layer base {
+  html {
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Outfit", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  section {
+    scroll-margin-top: 76px;
+  }
+}
+
+/* Amdocs-inspired fixed transparent architectural wallpaper */
+.wallpaper-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 68% 52% at 14% 12%, rgba(124, 58, 237, 0.28), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 88% 22%, rgba(255, 10, 92, 0.22), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 72% 84%, rgba(59, 130, 246, 0.16), transparent 64%),
+    radial-gradient(ellipse 48% 40% at 18% 78%, rgba(245, 158, 11, 0.10), transparent 60%),
+    linear-gradient(145deg, #070918 0%, #120d31 48%, #1e0b3a 78%, #090b1d 100%);
+  transition: opacity 0.3s ease;
+}
+
+html:not(.dark) .wallpaper-backdrop {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 14% 12%, rgba(124, 58, 237, 0.12), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 88% 22%, rgba(255, 10, 92, 0.10), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 72% 84%, rgba(59, 130, 246, 0.08), transparent 64%),
+    linear-gradient(145deg, #f4f5fb 0%, #eceef9 50%, #f5eff7 100%);
+}
+
+.wallpaper-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px, 96px 96px, 96px 96px;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, #000 45%, transparent 100%);
+}
+
+html:not(.dark) .wallpaper-grid {
+  background-image:
+    radial-gradient(rgba(16, 20, 50, 0.12) 1px, transparent 1px),
+    linear-gradient(rgba(16, 20, 50, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 20, 50, 0.04) 1px, transparent 1px);
+}
+
+/* Frosted transparent glass surfaces */
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
+}
+
+.glass-panel-hover {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 10, 92, 0.45);
+}
+
+.amdocs-gradient-text {
+  background: linear-gradient(90deg, #ff5f8f 0%, #ff0a5c 45%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-accent {
+  background: linear-gradient(95deg, #ff0a5c 0%, #d91b6b 100%);
+  color: #ffffff;
+  transition: filter 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-accent:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
